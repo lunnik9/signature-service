@@ -11,13 +11,6 @@ import (
 )
 
 func (s *Server) CreateDevice(response http.ResponseWriter, request *http.Request) {
-	if request.Method != http.MethodPost {
-		WriteErrorResponse(response, http.StatusMethodNotAllowed, []string{
-			http.StatusText(http.StatusMethodNotAllowed),
-		})
-		return
-	}
-
 	var req CreateDeviceRequest
 
 	if err := json.NewDecoder(request.Body).Decode(&req); err != nil {
@@ -57,13 +50,6 @@ func (s *Server) CreateDevice(response http.ResponseWriter, request *http.Reques
 }
 
 func (s *Server) ListDevices(response http.ResponseWriter, request *http.Request) {
-	if request.Method != http.MethodGet {
-		WriteErrorResponse(response, http.StatusMethodNotAllowed, []string{
-			http.StatusText(http.StatusMethodNotAllowed),
-		})
-		return
-	}
-
 	log.Print("Received request to list devices")
 
 	devices, err := s.signatureService.ListDevices()

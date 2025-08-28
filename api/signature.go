@@ -10,13 +10,6 @@ import (
 )
 
 func (s *Server) Sign(response http.ResponseWriter, request *http.Request) {
-	if request.Method != http.MethodPost {
-		WriteErrorResponse(response, http.StatusMethodNotAllowed, []string{
-			http.StatusText(http.StatusMethodNotAllowed),
-		})
-		return
-	}
-
 	var req SignRequest
 
 	if err := json.NewDecoder(request.Body).Decode(&req); err != nil {
@@ -47,13 +40,6 @@ func (s *Server) Sign(response http.ResponseWriter, request *http.Request) {
 }
 
 func (s *Server) ListSignatures(response http.ResponseWriter, request *http.Request) {
-	if request.Method != http.MethodGet {
-		WriteErrorResponse(response, http.StatusMethodNotAllowed, []string{
-			http.StatusText(http.StatusMethodNotAllowed),
-		})
-		return
-	}
-
 	log.Printf("Received request to list signatures")
 
 	deviceID := request.URL.Query().Get("device_id")

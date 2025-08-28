@@ -45,11 +45,11 @@ func (s *Server) Run() error {
 
 	mux.Handle("/api/v0/health", http.HandlerFunc(s.Health))
 
-	mux.Handle("/api/v0/devices", http.HandlerFunc(s.CreateDevice))
-	mux.Handle("/api/v0/devices/list", http.HandlerFunc(s.ListDevices))
+	mux.Handle("/api/v0/devices", methodNotAllowedHandler(http.MethodPost, http.HandlerFunc(s.CreateDevice)))
+	mux.Handle("/api/v0/devices/list", methodNotAllowedHandler(http.MethodGet, http.HandlerFunc(s.ListDevices)))
 
-	mux.Handle("/api/v0/signatures/sign/", http.HandlerFunc(s.Sign))
-	mux.Handle("/api/v0/signatures/{deviceID}", http.HandlerFunc(s.ListSignatures))
+	mux.Handle("/api/v0/signatures/sign/", methodNotAllowedHandler(http.MethodPost, http.HandlerFunc(s.Sign)))
+	mux.Handle("/api/v0/signatures/{deviceID}", methodNotAllowedHandler(http.MethodGet, http.HandlerFunc(s.ListSignatures)))
 
 	return http.ListenAndServe(s.listenAddress, mux)
 }
